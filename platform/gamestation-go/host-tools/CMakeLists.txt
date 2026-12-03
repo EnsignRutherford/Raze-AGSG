@@ -1,0 +1,22 @@
+cmake_minimum_required(VERSION 3.16)
+project(raze-host-tools C CXX)
+
+# Builds only the native helper executables (re2c, lemon, zipdir) that the
+# cross build imports through IMPORT_EXECUTABLES.
+set(RAZE_SOURCE_DIR "" CACHE PATH "Raze source tree")
+set(CROSS_EXPORTS "")
+set(CMAKE_BUILD_TYPE Release)
+macro(make_release_only)
+endmacro()
+macro(use_fast_math)
+endmacro()
+set(DEM_CMAKE_COMPILER_IS_GNUCXX_COMPATIBLE TRUE)
+set(DEM_CMAKE_COMPILER_IS_GNUC_COMPATIBLE TRUE)
+set(BZIP2_INCLUDE_DIR "${RAZE_SOURCE_DIR}/libraries/bzip2")
+set(BZIP2_LIBRARIES bz2)
+set(LZMA_INCLUDE_DIR "${RAZE_SOURCE_DIR}/libraries/lzma/C")
+add_subdirectory(${RAZE_SOURCE_DIR}/libraries/bzip2 bzip2)
+add_subdirectory(${RAZE_SOURCE_DIR}/libraries/lzma lzma)
+add_subdirectory(${RAZE_SOURCE_DIR}/libraries/miniz miniz)
+add_subdirectory(${RAZE_SOURCE_DIR}/tools tools)
+export(TARGETS ${CROSS_EXPORTS} FILE "${CMAKE_BINARY_DIR}/ImportExecutables.cmake")
